@@ -1,5 +1,7 @@
 ﻿using SharedKernel;
-using WalletDomain.Events;
+using WalletDomain.Wallets;
+using WalletDomain.Wallets.Events;
+using WalletDomain.Wallets.ValueObjects;
 
 namespace WalletDomain.Tests
 {

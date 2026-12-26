@@ -10,4 +10,9 @@
     <ProjectReference Include="..\SharedKernel\SharedKernel.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="WeeklySchedules\Events\" />
+    <Folder Include="WeeklySchedules\ValueObjects\" />
+  </ItemGroup>
+
 </Project>

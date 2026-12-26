@@ -1,4 +1,11 @@
+using BookingDomain.BookableSessions;
+using BookingDomain;
+using BookingDomain.Bookings;
+using BookingDomain.Bookings.Events;
 using SharedKernel;
+using BookingDomain.Bookings.ValueObjects;
+using BookingDomain.BookableSessions.ValueObjects;
+using BookingDomain.BookableSessions.Entities;
 
 namespace BookingDomain.Tests;
 
@@ -7,7 +14,7 @@ public class ValidationTests
 	private static readonly DateTimeOffset Start = new(2027, 1, 1, 10, 0, 0, TimeSpan.Zero);
 	private static void Error(string code, Action action) => Assert.Equal(code, Assert.Throws<DomainException>(action).Code);
 	private static BookableSession Session() => BookableSession.FromScheduledSession(Guid.NewGuid(), Guid.NewGuid(), Start, Start.AddHours(1), 3, Gender.Male, 18, 70, 100, 50);
-	private static Booking Booking() => BookingDomain.Booking.Place(Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), "user", 100, SessionKind.Regular, Start.AddMinutes(-30), Start, Start.AddHours(1));
+	private static Booking Booking() => Bookings.Booking.Place(Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), "user", 100, SessionKind.Regular, Start.AddMinutes(-30), Start, Start.AddHours(1));
 
 	[Fact]
 	public void SessionFactory_RejectsInvalidIdentifiersAndCapacity()
@@ -42,7 +49,7 @@ public class ValidationTests
 	public void BookingPlace_RejectsEqualStartAndEnd()
 	{
 		var id = Guid.NewGuid();
-		Assert.Throws<DomainException>(() => BookingDomain.Booking.Place(id, id, id, id, "user", 100, SessionKind.Regular, Start.AddMinutes(-1), Start, Start));
+		Assert.Throws<DomainException>(() => Bookings.Booking.Place(id, id, id, id, "user", 100, SessionKind.Regular, Start.AddMinutes(-1), Start, Start));
 	}
 
 	[Fact]
@@ -92,7 +99,7 @@ public class ValidationTests
 	{
 		var id = Guid.NewGuid(); var expires = Start.AddMinutes(-30); var end = Start.AddHours(1);
 		void Check(string code, Guid booking, Guid session, Guid venue, Guid seat, string user, long price, DateTimeOffset expiry, DateTimeOffset start, DateTimeOffset finish) =>
-			Error(code, () => BookingDomain.Booking.Place(booking, session, venue, seat, user, price, SessionKind.Regular, expiry, start, finish));
+			Error(code, () => Bookings.Booking.Place(booking, session, venue, seat, user, price, SessionKind.Regular, expiry, start, finish));
 		Check("BookingDomain.InvalidBookingId", Guid.Empty, id, id, id, "u", 1, expires, Start, end);
 		Check("BookingDomain.InvalidSessionId", id, Guid.Empty, id, id, "u", 1, expires, Start, end);
 		Check("BookingDomain.InvalidVenueId", id, id, Guid.Empty, id, "u", 1, expires, Start, end);
@@ -128,7 +135,7 @@ public class ValidationTests
 		booking.Confirm(payment, Start.AddHours(-1));
 		booking.CancelByUser(Start.AddMinutes(-15));
 		Assert.Equal(BookingStatus.CancelledByUser, booking.Status);
-		Assert.Single(booking.Events.OfType<BookingDomain.Events.RefundRequestedEvent>());
+		Assert.Single(booking.Events.OfType<RefundRequestedEvent>());
 	}
 
 	[Fact]
@@ -160,7 +167,7 @@ public class ValidationTests
 		var session = Session();
 		var id = Guid.NewGuid();
 		var before = session.Hold(id, "first", Start.AddMinutes(-20).AddTicks(-1));
-		var booking = BookingDomain.Booking.Place(id, before.SessionId, before.VenueId, before.SeatId, before.UserId, before.Price, before.Kind, before.ExpiresAt, before.StartsAt, before.EndsAt);
+		var booking = Bookings.Booking.Place(id, before.SessionId, before.VenueId, before.SeatId, before.UserId, before.Price, before.Kind, before.ExpiresAt, before.StartsAt, before.EndsAt);
 		Assert.Equal(SessionKind.Regular, before.Kind);
 		Assert.Equal(100, before.Price);
 		var atBoundary = session.Hold(Guid.NewGuid(), "second", Start.AddMinutes(-20));

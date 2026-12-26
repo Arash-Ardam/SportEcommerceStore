@@ -1,6 +1,7 @@
 using SharedKernel;
-using VenueDomain;
-using VenueDomain.Events;
+using VenueDomain.Venues;
+using VenueDomain.Venues.Events;
+using VenueDomain.Venues.ValueObjects;
 
 namespace VenueDomainTests
 {

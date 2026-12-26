@@ -1,6 +1,10 @@
+using BookingDomain.BookableSessions;
 using BookingDomain;
-using BookingDomain.Events;
+using BookingDomain.Bookings;
+using BookingDomain.Bookings.Events;
 using SharedKernel;
+using BookingDomain.BookableSessions.ValueObjects;
+using BookingDomain.Bookings.ValueObjects;
 
 namespace BookingDomain.Tests;
 

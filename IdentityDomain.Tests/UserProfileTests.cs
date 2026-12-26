@@ -1,4 +1,6 @@
-﻿using SharedKernel;
+﻿using IdentityDomain.UserProfiles;
+using IdentityDomain.UserProfiles.ValueObjects;
+using SharedKernel;
 
 namespace IdentityDomain.Tests
 {
@@ -15,7 +17,7 @@ namespace IdentityDomain.Tests
 			var birthdate = new DateOnly(2002, 11, 02);
 
 			// Act
-			var user = UserProfile.Register(userId,fullName, gender, nationalId, birthdate, DateTime.Now);
+			var user = UserProfile.Register(userId, fullName, gender, nationalId, birthdate, DateTime.Now);
 
 			// Assert
 			Assert.NotNull(user);
@@ -37,7 +39,7 @@ namespace IdentityDomain.Tests
 			var birthdate = new DateOnly(2002, 11, 02);
 
 			// Act & Assert
-			Assert.Throws<DomainException>(() => UserProfile.Register(userId,fullName, gender, nationalId, birthdate, DateTime.Now));
+			Assert.Throws<DomainException>(() => UserProfile.Register(userId, fullName, gender, nationalId, birthdate, DateTime.Now));
 		}
 
 		[Fact]
@@ -51,7 +53,7 @@ namespace IdentityDomain.Tests
 			var birthdate = DateOnly.MaxValue;
 
 			// Act & Assert
-			var ex = Assert.Throws<DomainException>(() => UserProfile.Register(userId,fullName, gender, nationalId, birthdate, DateTime.Now));
+			var ex = Assert.Throws<DomainException>(() => UserProfile.Register(userId, fullName, gender, nationalId, birthdate, DateTime.Now));
 			Assert.Equal("Identity.UserProfile.InvalidBirthdate", ex.Code);
 		}
 
@@ -66,7 +68,7 @@ namespace IdentityDomain.Tests
 			var birthdate = DateOnly.MinValue;
 
 			// Act & Assert
-			var ex = Assert.Throws<DomainException>(() => UserProfile.Register(userId,fullName, gender, nationalId, birthdate, DateTime.Now));
+			var ex = Assert.Throws<DomainException>(() => UserProfile.Register(userId, fullName, gender, nationalId, birthdate, DateTime.Now));
 			Assert.Equal("Identity.UserProfile.InvalidBirthdate", ex.Code);
 		}
 
@@ -80,7 +82,7 @@ namespace IdentityDomain.Tests
 			var gender = UserProfileGender.Male;
 			var nationalId = "0123456789";
 			var birthdate = new DateOnly(2002, 11, 02);
-			var user = UserProfile.Register(userId,fullName, gender, nationalId, birthdate, DateTime.Now);
+			var user = UserProfile.Register(userId, fullName, gender, nationalId, birthdate, DateTime.Now);
 			// Act
 			var newFullName = "Jon Doe";
 			user.ChangeName(newFullName);
@@ -97,10 +99,10 @@ namespace IdentityDomain.Tests
 			var gender = UserProfileGender.Male;
 			var nationalId = "0123456789";
 			var birthdate = new DateOnly(2002, 11, 02);
-			var user = UserProfile.Register(userId,fullName, gender, nationalId, birthdate, DateTime.Now);
+			var user = UserProfile.Register(userId, fullName, gender, nationalId, birthdate, DateTime.Now);
 
 			// Act & Assert
-			Assert.Throws<DomainException>(() => user.ChangeName(new string('B',51)));
+			Assert.Throws<DomainException>(() => user.ChangeName(new string('B', 51)));
 		}
 
 		[Fact]
@@ -113,7 +115,7 @@ namespace IdentityDomain.Tests
 			var nationalId = "0123456789";
 			var birthdate = new DateOnly(2002, 11, 02);
 			var today = DateTime.Now;
-			var user = UserProfile.Register(userId,fullName, gender, nationalId, birthdate, today);
+			var user = UserProfile.Register(userId, fullName, gender, nationalId, birthdate, today);
 
 			// Act
 			user.CorrectIdentityInfo(UserProfileGender.Male, "0602912156", new DateOnly(2003, 11, 02), today);
@@ -134,10 +136,10 @@ namespace IdentityDomain.Tests
 			var nationalId = "0123456789";
 			var birthdate = new DateOnly(2002, 11, 02);
 			var today = DateTime.Now;
-			var user = UserProfile.Register(userId,fullName, gender, nationalId, birthdate, today);
+			var user = UserProfile.Register(userId, fullName, gender, nationalId, birthdate, today);
 
 			// Act & Assert
-			Assert.Throws<DomainException>(() => user.CorrectIdentityInfo(UserProfileGender.Male, "0602912", new DateOnly(2003, 11, 02) , today));
+			Assert.Throws<DomainException>(() => user.CorrectIdentityInfo(UserProfileGender.Male, "0602912", new DateOnly(2003, 11, 02), today));
 		}
 
 		[Fact]
@@ -149,10 +151,10 @@ namespace IdentityDomain.Tests
 			var gender = UserProfileGender.Male;
 			var nationalId = "0110165853";
 			var birthdate = new DateOnly(2002, 11, 02);
-			var user = UserProfile.Register(userId,fullName, gender, nationalId, birthdate, DateTime.Now);
+			var user = UserProfile.Register(userId, fullName, gender, nationalId, birthdate, DateTime.Now);
 
 			// Act
-			var age = user.BirthDate.AgeAt(new(2026,11,01));
+			var age = user.BirthDate.AgeAt(new(2026, 11, 01));
 
 			// Assert
 			Assert.Equal(23, age);
@@ -168,7 +170,7 @@ namespace IdentityDomain.Tests
 			var gender = UserProfileGender.Male;
 			var nationalId = "0110165853";
 			var birthdate = new DateOnly(2002, 11, 02);
-			var user = UserProfile.Register(userId,fullName, gender, nationalId, birthdate, DateTime.Now);
+			var user = UserProfile.Register(userId, fullName, gender, nationalId, birthdate, DateTime.Now);
 
 			// Act
 			var age = user.BirthDate.AgeAt(new(2026, 11, 02));

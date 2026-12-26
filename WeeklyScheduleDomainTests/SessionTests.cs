@@ -1,5 +1,10 @@
-﻿using SchedulingDomain;
-using SchedulingDomain.Events;
+using SchedulingDomain.Sessions;
+using SchedulingDomain.Sessions.Events;
+using SchedulingDomain.Sessions.ValueObjects;
+using SchedulingDomain.Shared.ValueObjects;
+using SchedulingDomain.WeeklySchedules;
+using SchedulingDomain.WeeklySchedules.Entities;
+using SchedulingDomain.WeeklySchedules.ValueObjects;
 using SharedKernel;
 
 namespace SchedulingDomainTests

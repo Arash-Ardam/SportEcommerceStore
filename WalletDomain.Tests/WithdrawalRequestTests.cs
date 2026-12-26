@@ -1,5 +1,7 @@
 ﻿using SharedKernel;
-using WalletDomain.Events;
+using WalletDomain.WithdrawalRequests;
+using WalletDomain.WithdrawalRequests.Events;
+using WalletDomain.WithdrawalRequests.ValueObjects;
 
 namespace WalletDomain.Tests;
 

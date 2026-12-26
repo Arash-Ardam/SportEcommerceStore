@@ -1,4 +1,6 @@
-﻿using SchedulingDomain;
+using SchedulingDomain.Shared.ValueObjects;
+using SchedulingDomain.WeeklySchedules;
+using SchedulingDomain.WeeklySchedules.ValueObjects;
 using SharedKernel;
 
 namespace SchedulingDomainTests

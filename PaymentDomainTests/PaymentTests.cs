@@ -1,8 +1,7 @@
-﻿using PaymentDomain;
-using PaymentDomain.Events;
+﻿using PaymentDomain.Payments;
+using PaymentDomain.Payments.Events;
+using PaymentDomain.Payments.ValueObjects;
 using SharedKernel;
-using System.Security.Cryptography.X509Certificates;
-using Xunit.Sdk;
 
 namespace PaymentDomainTests
 {
@@ -43,7 +42,7 @@ namespace PaymentDomainTests
 
 			// Act & Assert
 			var exception = Assert.Throws<DomainException>(() => Payment.Initiate(bookingId, userId, amount, method, now));
-			Assert.Equal("PaymentDomain.InvalidAmount",exception.Code);
+			Assert.Equal("PaymentDomain.InvalidAmount", exception.Code);
 		}
 
 		[Fact]
@@ -92,7 +91,7 @@ namespace PaymentDomainTests
 			payment.AttachGatewayToken(token);
 
 			// Assert
-			Assert.Equal(token,payment.GatewayToken);
+			Assert.Equal(token, payment.GatewayToken);
 		}
 
 		[Fact]
@@ -202,7 +201,7 @@ namespace PaymentDomainTests
 			var payment = Payment.Initiate(bookingId, userId, amount, method, now);
 
 			// Act & Assert
-			var exception = Assert.Throws<DomainException>(() => payment.MarkSucceeded(trackingCode,amount,now));
+			var exception = Assert.Throws<DomainException>(() => payment.MarkSucceeded(trackingCode, amount, now));
 			Assert.Equal("PaymentDomain.InvalidTrackingCode", exception.Code);
 		}
 
@@ -302,7 +301,7 @@ namespace PaymentDomainTests
 			payment.MarkSucceeded("test-tracking-code", amount, now);
 
 			// Act & Assert
-			var exception = Assert.Throws<DomainException>(() => payment.MarkFailed(reason,now));
+			var exception = Assert.Throws<DomainException>(() => payment.MarkFailed(reason, now));
 			Assert.Equal("PaymentDomain.InvalidTransactionStatus", exception.Code);
 		}
 
@@ -324,7 +323,7 @@ namespace PaymentDomainTests
 			Assert.Equal("PaymentDomain.NullReason", exception.Code);
 		}
 
-	
+
 	}
 }
 
