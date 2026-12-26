@@ -37,7 +37,18 @@ namespace SchedulingDomain
 				Status = SessionStatus.Scheduled
 			};
 
-			session.Raise(new SessionScheduledEvent(session.Id, slot.Id,session.Date,slot.Capacity,session.AdmissionPolicy,session.PricingPolicy));
+			session.Raise(new SessionScheduledEvent(
+				session.Id,
+				session.VenueId,
+				session.Date.ToDateTime(session.TimeRange.Start),
+				session.Date.ToDateTime(session.TimeRange.End),
+				session.InitialCapacity,
+				session.AdmissionPolicy.Gender,
+				session.AdmissionPolicy.AgeRange.Min,
+				session.AdmissionPolicy.AgeRange.Max,
+				session.PricingPolicy.BasePrice,
+				session.PricingPolicy.LastMinutePrice));
+
 			return session;
 		}
 
@@ -46,7 +57,7 @@ namespace SchedulingDomain
 			if (Status != SessionStatus.Scheduled) throw SessionErrors.InvalidPricingStatus();
 
 			PricingPolicy = pricing;
-			Raise(new SessionPricingChangedEvent(Id));
+			Raise(new SessionPricingChangedEvent(Id,pricing.BasePrice,pricing.LastMinutePrice));
 		}
 
 		public void Cancel(string reason, DateTimeOffset now)

@@ -4,6 +4,9 @@
     <Project Path="SharedKernel/SharedKernel.csproj" />
   </Folder>
   <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Booking/">
+    <Project Path="BookingDomain/BookingDomain.csproj" Id="0926d5bd-12f8-41c8-a412-fcc9a9745024" />
+  </Folder>
   <Folder Name="/src/Modules/Identity/">
     <Project Path="IdentityDomain/IdentityDomain.csproj" Id="5fa1fad1-ad56-4e36-bf97-76d91cac88c5" />
   </Folder>
@@ -21,6 +24,9 @@
   </Folder>
   <Folder Name="/tests/" />
   <Folder Name="/tests/Modules/" />
+  <Folder Name="/tests/Modules/Booking/">
+    <Project Path="BookingDomain.Tests/BookingDomain.Tests.csproj" />
+  </Folder>
   <Folder Name="/tests/Modules/Identity/">
     <Project Path="IdentityDomain.Tests/IdentityDomain.Tests.csproj" Id="6f5cc91b-3fff-4aa2-a110-9ab2edb3b948" />
   </Folder>

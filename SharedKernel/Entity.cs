@@ -4,7 +4,9 @@ namespace SharedKernel
     public abstract class Entity<TId> where TId : notnull
     {
         public TId Id { get; protected set; } = default!;
-        protected Entity() { }
+        public byte[] RowVersion { get; protected set; } = default!;
+
+		protected Entity() { }
 
         public override bool Equals(object? obj)
         {
