@@ -1,4 +1,11 @@
-﻿namespace VenueDomain.Venues.ValueObjects
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace VenueDomain.Venues.ValueObjects
 {
-    public enum VenueStatus { Active,Suspended }
+    public enum VenueStatus {
+        [Display(Name ="فعال")]
+        Active,
+        [Display(Name = "غیر قابل دسترس")]
+        Suspended
+    }
 }

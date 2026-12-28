@@ -17,6 +17,7 @@
     <Project Path="SchedulingDomain/SchedulingDomain.csproj" Id="df585772-4c29-406e-bdd0-350185c2212f" />
   </Folder>
   <Folder Name="/src/Modules/Venue/">
+    <Project Path="VenueApplication/VenueApplication.csproj" Id="97a44a0f-c41d-4e0f-9c98-ee17cab554f7" />
     <Project Path="VenueDomain/VenueDomain.csproj" />
   </Folder>
   <Folder Name="/src/Modules/Wallet/">
