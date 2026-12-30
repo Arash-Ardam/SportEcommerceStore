@@ -19,6 +19,7 @@
   <Folder Name="/src/Modules/Venue/">
     <Project Path="VenueApplication/VenueApplication.csproj" Id="97a44a0f-c41d-4e0f-9c98-ee17cab554f7" />
     <Project Path="VenueDomain/VenueDomain.csproj" />
+    <Project Path="VenueInfrastructure/VenueInfrastructure.csproj" Id="cfca8b92-66cc-4585-9c5a-272d40924c0b" />
   </Folder>
   <Folder Name="/src/Modules/Wallet/">
     <Project Path="WalletDomain/WalletDomain.csproj" Id="c9d41d94-2ebd-4b02-b547-6b052e0df234" />
@@ -38,6 +39,7 @@
     <Project Path="WeeklyScheduleDomainTests/SchedulingDomainTests.csproj" Id="2b8cc544-d318-49e2-9be7-514e324bf027" />
   </Folder>
   <Folder Name="/tests/Modules/Venues/">
+    <Project Path="VenueApplicationTests/VenueApplicationTests.csproj" Id="dde9da9c-9efa-4c71-bf95-e600b021b51b" />
     <Project Path="VenueDomainTests/VenueDomainTests.csproj" Id="29406b2f-283f-40fa-a34f-06df5ee4cc8f" />
   </Folder>
   <Folder Name="/tests/Modules/Wallet/">
