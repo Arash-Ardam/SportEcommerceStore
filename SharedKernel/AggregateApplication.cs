@@ -28,10 +28,14 @@
 					return mapDomainError(exception);
 
 				return AggregateApplicationResult<TResponse>.ToException(exception.Message);
+
+				// TODO: Add Audit Log
 			}
 			catch (Exception ex)
 			{
 				return AggregateApplicationResult<TResponse>.ToException(ex.Message);
+
+				// TODO : Log instead
 			}
 		}
 
